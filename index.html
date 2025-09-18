@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Saúde e Musculação</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f9fc;
+            --card: #ffffff;
+            --text: #2e2e2e;
+            --muted: #6b7280;
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+        }
+        
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 40px 0;
+        }
+        
+        .section h2 {
+            font-weight: 600;
+            letter-spacing: .2px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .card-chart {
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,.06);
+            padding: 24px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card-chart:hover {
+            transform: translateY(-5px);
+        }
+        
+        .chart-wrap {
+            height: 260px;
+        }
+        
+        .lead {
+            color: var(--muted);
+            text-align: justify;
+            text-justify: inter-word;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            padding: 0 20px;
+        }
+        
+        .text-symmetric {
+            text-align: justify;
+            text-justify: inter-word;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            line-height: 1.8;
+        }
+        
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #343a40 0%, #2c3136 100%);
+            color: white;
+            margin-bottom: 40px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Lista de objetivos estilizada */
+        .container ul {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container ul li {
+            padding: 15px 20px 15px 60px;
+            margin-bottom: 15px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.05);
+            transition: transform 0.2s;
+            position: relative;
+            font-size: 1.05rem;
+        }
+        
+        .container ul li:before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .container ul li:nth-child(1):before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234361ee'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+        }
+        
+        .container ul li:nth-child(2):before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234361ee'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+        }
+        
+        .container ul li:nth-child(3):before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234361ee'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+        }
+        
+        .container ul li:nth-child(4):before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234361ee'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+        }
+        
+        .container ul li:hover {
+            transform: translateX(5px);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 15px;
+                border-radius: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 30px 0;
+            }
+            
+            .card-chart {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            .chart-wrap {
+                height: 220px;
+            }
+            
+            .lead, .text-symmetric {
+                padding: 0 10px;
+                text-align: left;
+            }
+            
+            .container ul li {
+                padding: 15px 15px 15px 50px;
+            }
+            
+            .container ul li:before {
+                left: 15px;
+                width: 25px;
+                height: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Projeto Saúde</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="container">
+            <h1>Bem-vindo ao Projeto Saúde e Musculação</h1>
+            <p>Educação, prevenção e bem-estar físico e mental</p>
+        </div>
+    </div>
+        
+    <!-- Objetivos -->
+    <div class="section">
+        <div class="container">
+            <h2>Objetivos do Projeto</h2>
+            <ul>
+                <li>Incentivar a resiliência emocional diante da pressão estética</li>
+                <li>Orientar sobre práticas seguras e eficientes na musculação</li>
+                <li>Prevenir lesões e otimizar resultados</li>
+                <li>Obter informações sobre alimentação e esforço físico</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Resultados da Pesquisa -->
+    <div class="section" id="resultados">
+        <div class="container">
+            <h2>📊 Resultados da Pesquisa</h2>
+            <p class="text-symmetric">
+                A pesquisa avaliou hábitos de alimentação e prática de exercícios entre mulheres, homens e crianças. Observou-se um desempenho positivo na alimentação das crianças em comparação aos adultos, mas essa percepção se torna paradoxal quando consideramos que quase 80% das crianças brasileiras de até 5 anos consomem alimentos ultraprocessados com frequência, segundo levantamento da UFRJ/ENANI. 
+                Mesmo entre os menores de 2 anos, há consumo relevante desses produtos, enquanto o consumo de frutas e hortaliças permanece abaixo do desejado, com apenas cerca de 22% das crianças entre 6 e 23 meses sendo alimentadas preferencialmente com esses alimentos. 
+                Esse panorama complica ainda mais quando se compara que, em âmbito nacional, cerca de 60% dos brasileiros não praticam exercícios físicos regularmente. A combinação de alimentação pouco saudável (ou com alto teor de ultraprocessados) e sedentarismo aponta para riscos elevados à saúde, como obesidade infantil, problemas cardiovasculares e metabólicos, enfatizando a importância de orientações seguras e práticas de musculação, bem como intervenções educativas que promovam hábitos sustentáveis e acessíveis.
+            </p>
+
+            <!-- Card 1 -->
+            <div class="card-chart">
+                <h5 class="mb-3">Distribuição por grupo</h5>
+                <div class="chart-wrap"><canvas id="chartDistrib"></canvas></div>
+                <small class="text-muted d-block mt-2">N = 38 entrevistados (14 mulheres, 9 homens, 15 crianças).</small>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-chart">
+                <h5 class="mb-3">Alimentação considerada boa</h5>
+                <div class="chart-wrap"><canvas id="chartFood"></canvas></div>
+                <small class="text-muted d-block mt-2">Crianças apresentaram melhor índice entre os grupos.</small>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-chart">
+                <h5 class="mb-3">Prática de exercícios</h5>
+                <div class="chart-wrap"><canvas id="chartExercise"></canvas></div>
+                <small class="text-muted d-block mt-2">Contexto: ~60% dos brasileiros não praticam exercícios regularmente.</small>
+            </div>
+        </div>
+    </div>
+    <div class="section">
+        <div class="container">
+            <h2>🏋️ Musculação Segura e Eficiente</h2>
+            <p class="text-symmetric">
+                A prática da musculação deve ser realizada com atenção às técnicas corretas
+                para garantir segurança e resultados duradouros. Orientar os praticantes sobre
+                postura, carga adequada e intervalos é fundamental para prevenir lesões.
+            </p>
+            <ul>
+                <li>Ensinar técnicas corretas de exercícios para evitar lesões.</li>
+                <li>Mostrar como otimizar os resultados sem exageros ou riscos.</li>
+                <li>Promover uma rotina saudável e sustentável de treino.</li>
+            </ul>
+        </div>
+    </div>
+    <!-- Divulgação e Acessibilidade -->
+<div class="section">
+    <div class="container">
+        <h2>📢 Divulgação Estética e Acessível</h2>
+        <p class="text-symmetric">
+            A motivação para cuidar da saúde deve vir acompanhada de uma estética visual
+            positiva e inclusiva, sem reforçar padrões irreais. Este projeto também visa
+            democratizar o acesso a conteúdos educativos.
+        </p>
+
+        <!-- Vídeo YouTube -->
+        <div style="text-align: center;">
+        <iframe width="600" height="425" 
+          src="https://www.youtube.com/embed/CPaJDC7joIU" 
+          title="Vídeo sobre saúde e bem-estar" 
+          allowfullscreen></iframe>
+        </div>
+        
+
+        <!-- Links de apoio -->
+        <h5 class="mb-3">🌍 Links úteis de ONGs e projetos de saúde</h5>
+        <ul>
+            <li><a href="https://www.unicef.org/brazil" target="_blank">UNICEF Brasil</a></li>
+            <li><a href="https://www.who.int" target="_blank">Organização Mundial da Saúde (OMS)</a></li>
+            <li><a href="https://www.saude.gov.br" target="_blank">Ministério da Saúde</a></li>
+        </ul>
+        
+
+
+    </div>
+</div>
+<div class="section bg-light">
+  <div class="container text-center">
+    <h2>📬 Contato</h2>
+    <p class="lead">
+      Tem dúvidas ou sugestões? Envie sua mensagem abaixo.
+    </p>
+
+    <form action="mailto:davidetroitff11@gmail.com" method="post" enctype="text/plain" style="max-width: 500px; margin: 0 auto;">
+      <div class="mb-3">
+        <textarea class="form-control" name="mensagem" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary px-4">Enviar</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+        
+
+
+            
+
+
+
+
+
+
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // paleta consistente
+        const palette = ['#ec4899', '#3b82f6', '#f59e0b']; // rosa, azul, âmbar
+        const common = {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: 8 },
+            plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }
+            }
+        };
+
+        // 1) Distribuição por grupo (pizza)
+        new Chart(document.getElementById('chartDistrib'), {
+            type: 'pie',
+            data: {
+                labels: ['Mulheres','Homens','Crianças'],
+                datasets: [{
+                    data: [14, 9, 15],
+                    backgroundColor: palette,
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: common
+        });
+
+        // 2) Alimentação boa (barras)
+        new Chart(document.getElementById('chartFood'), {
+            type: 'bar',
+            data: {
+                labels: ['Mulheres','Homens','Crianças'],
+                datasets: [{
+                    label: 'Alimentação Boa',
+                    data: [6, 4, 8],
+                    backgroundColor: '#22c55e', // verde saudável
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                ...common,
+                scales: {
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(0,0,0,0.06)' } }
+                }
+            }
+        });
+
+        // 3) Exercícios (pizza)
+        new Chart(document.getElementById('chartExercise'), {
+            type: 'pie',
+            data: {
+                labels: ['Mulheres (não fazem)','Homens (não fazem)','Crianças (fazem)'],
+                datasets: [{
+                    data: [8, 5, 7],
+                    backgroundColor: palette,
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: common
+        });
+    </script>
+</body>
+</html>
